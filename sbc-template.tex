@@ -180,7 +180,14 @@ SPA & Qwen3-8B e Qwen3-32B com ajuste fino e aprendizado por reforço & execuç�
 \section{Materiais e métodos}
 \label{sec:metodo}
 
-Este trabalho é uma pesquisa aplicada, de abordagem quantitativa e natureza experimental. O modelo apenas propõe a reescrita. Um validador a submete ao PostgreSQL e aplica regras fixas às respostas do banco: se ela executa, se devolve as mesmas linhas da original e se o custo estimado é menor. O modelo recebe texto, composto pela consulta e pelo contexto extraído via \textit{script}, e devolve texto; não recebe credenciais nem tem conexão com o SGBD. Apenas o validador, descrito na Seção~\ref{sec:analise}, executa SQL, original ou reescrito, em ambiente isolado: um banco de testes em contêiner, separado de qualquer sistema em uso, com limite de cinco minutos por execução; a reescrita é executada apenas para leitura e comparação, e nunca é aplicada automaticamente. A reescrita classificada como otimizada é uma proposta ao desenvolvedor e a decisão de aplicação permanece com ele.
+Este trabalho é uma pesquisa aplicada, de abordagem quantitativa e natureza experimental. O modelo apenas propõe a reescrita. Um validador a submete ao PostgreSQL e aplica regras fixas às respostas do banco: se ela executa, se devolve as mesmas linhas da original e se o custo estimado é menor. O modelo recebe texto, composto pela consulta e pelo contexto extraído via \textit{script}, e devolve texto; não recebe credenciais nem tem conexão com o SGBD. Apenas o validador, descrito na Seção~\ref{sec:analise}, executa SQL, original ou reescrito, em ambiente isolado: um banco de testes em contêiner, separado de qualquer sistema em uso, com limite de cinco minutos por execução; a reescrita é executada apenas para leitura e comparação, e nunca é aplicada automaticamente. A reescrita classificada como otimizada é uma proposta ao desenvolvedor e a decisão de aplicação permanece com ele. A Figura~\ref{fig:arquitetura} resume essa arquitetura.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig_arquitetura.png}
+\caption{Arquitetura do protótipo: o modelo recebe o \textit{prompt} e devolve a reescrita como texto; o validador executa e classifica no PostgreSQL; não há conexão entre o modelo e o banco.}
+\label{fig:arquitetura}
+\end{figure}
 
 \subsection{Bases de dados}
 \label{sec:bases}
@@ -255,6 +262,15 @@ Uma execução corresponde a uma consulta, uma fase e um modelo e é uma chamada
 \item \textbf{válida sem ganho}: mesmo resultado, mas custo estimado igual ou maior que o da original, categoria que o SPA também separa \cite{huang2026spa}.
 \item \textbf{otimizada}: mesmo resultado e custo estimado menor.
 \end{enumerate}
+
+A Figura~\ref{fig:sequencia} mostra a sequência de uma execução, da leitura do catálogo à gravação do resultado, e a medição de tempo feita depois, em lote.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig_sequencia.png}
+\caption{Sequência de uma execução: as verificações ocorrem nesta ordem e a primeira que falha define a categoria; a medição de tempo ocorre depois, sem nenhum modelo carregado.}
+\label{fig:sequencia}
+\end{figure}
 
 \textbf{Custo estimado como critério.} A medida de ganho é o custo total do plano estimado pelo planejador do PostgreSQL, obtido com \texttt{EXPLAIN} a partir das estatísticas das tabelas e de constantes de custo por página e por linha \cite{postgresql14explain,postgresql14cost}. É a medida usada no LITHE \cite{dharwada2026lithe} e no sistema de reescrita aprendida de \textcite{zhou2021learnedrewrite}, trazendo os seguintes benefícios: independe do hardware, expressa a decisão do otimizador e, por ser determinística, não tem ruído de medição, de modo que não se aplica limiar ao custo, ao contrário do tempo. Em compensação, herda os erros de estimativa discutidos na Seção~\ref{sec:otimizacao}, e por isso o tempo é medido ao lado. O ganho de custo é a razão entre o custo da original e o da reescrita; o efeito de exigir um ganho mínimo é relatado na Seção~\ref{sec:controlada}.
 
