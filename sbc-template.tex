@@ -27,6 +27,7 @@
 \usepackage{tabularray}
 \usepackage{array}
 \usepackage[hidelinks, breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Reescrita de consultas SQL com LLMs: comparação entre modelos locais em CPU e um modelo pago}, pdfauthor={Luiz Eduardo Treméa}}
 %\usepackage{hyperref}
 %\hypersetup{
 %    colorlinks=true,
@@ -462,7 +463,7 @@ Os perfis de erro também diferem: todas as reescritas do GPT-4o executaram e ne
 
 O que este estudo acrescenta é a comparação, sob a mesma validação, de modelos locais pequenos, sem ajuste fino e executados em CPU, com o GPT-4o, modelo principal do R-Bot e do LITHE. A resposta, cerca de dois terços das otimizações do GPT-4o, vale para os modelos e o formato de instrução avaliados. O resultado nulo no TPC-H também delimita a comparação: os trabalhos relacionados avaliam conjuntos maiores de consultas, vários deles com busca sobre alternativas ou com várias chamadas ao modelo, enquanto aqui são quatro consultas em fator de escala 1 e cada reescrita vem de uma única chamada.
 
-\section{Considerações Finais}
+\section{Considerações finais}
 
 Este trabalho avaliou a reescrita de consultas SQL por modelos de linguagem sob uma metodologia em que o modelo apenas sugere a nova consulta e um validador a classifica em cinco categorias, a partir das respostas do próprio SGBD, comparando dois modelos locais e um modelo pago.
 
