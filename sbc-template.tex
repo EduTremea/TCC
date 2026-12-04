@@ -89,11 +89,6 @@ Passo Fundo -- RS -- Brasil
 \begin{document}
 \maketitle % Não remova essa linha!
 
-\begin{center}
-\itshape Dedico este trabalho à minha mãe, Elisângela, e à minha vó, Nair.\\
-Ele é de vocês também. Obrigado pelo apoio em toda essa caminhada.
-\end{center}
-
 \begin{abstract} % resumo em inglês
 This work evaluates SQL query rewriting by large language models under a method in which the model only proposes a rewrite and a validator classifies it by running it on PostgreSQL, comparing the results and checking the estimated cost. Two local models running on CPU, llama3.2 (3B) and llama3 (8B), were compared with GPT-4o on four TPC-H queries and on 18 inefficient queries over a controlled database, under four context phases. No model optimized a TPC-H query. On the controlled database, 15\% to 19\% of each model's runs returned a different result and were rejected; GPT-4o optimized 58\% of the runs, llama3 (8B) 38\% and llama3.2 (3B) 33\%, and no context phase brought a local model to the level of GPT-4o. Comparing results on a single instance does not prove equivalence: for one query, 32 of the 36 accepted runs are equivalent only on this database instance.
 \end{abstract}
@@ -493,6 +488,12 @@ As reescritas foram classificadas como otimizadas em 33\% a 58\% das execuções
 O contexto fornecido não compensou a diferença entre os modelos: o esquema e os tamanhos elevaram pouco as otimizadas do GPT-4o e do 8B, e o catálogo e o plano de execução aumentaram as reescritas inválidas dos locais. O ganho variou mais entre consultas do que entre modelos e se concentra em consultas mal escritas, o que situa o método como ferramenta de revisão de consultas lentas, não como substituto do otimizador. O procedimento mostrou-se repetível: sob o critério de custo, a classificação só mudou entre repetições em duas células do GPT-4o, cuja API não é determinística.
 
 As limitações estão na Seção~\ref{sec:ameacas}, às quais se soma o tempo de inferência dos modelos locais em CPU. Como trabalhos futuros, indica-se avaliar o uso de GPU para a inferência dos modelos locais, medindo latência, memória e consumo de energia, ampliar o TPC-H, incluir o TPC-DS \cite{nambiar2006tpcds} e consultas reais de produção, complementar a comparação de resultados com casos de borda ou prova formal, avaliar modelos locais mais recentes e outros formatos de instrução e integrar o protótipo a um fluxo de desenvolvimento em que a reescrita otimizada chegue ao desenvolvedor como proposta.
+
+\section*{Agradecimentos}
+\begin{center}
+\itshape Dedico este trabalho à minha mãe, Elisângela, e à minha vó, Nair.\\
+Ele é de vocês também. Obrigado pelo apoio em toda essa caminhada.
+\end{center}
 
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Seção de Referências (gerada automaticamente)
